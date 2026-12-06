@@ -1,0 +1,26 @@
+# 1. Записываем число 100 по адресу 100
+- cmd: load_const
+  const: 100
+  addr: 1
+- cmd: load_const
+  const: 100
+  addr: 2
+- cmd: write_mem
+  src_addr: 1
+  base_addr: 2
+  offset: 0
+
+# 2. Применяем "НЕ" к значению по адресу 100
+- cmd: bitwise_not
+  base_addr: 2
+  offset: 0
+  dst_addr: 3
+
+# 3. Сохраняем результат (регистр 3) в память по адресу 200
+- cmd: load_const
+  const: 200
+  addr: 4
+- cmd: write_mem
+  src_addr: 3
+  base_addr: 4
+  offset: 0
