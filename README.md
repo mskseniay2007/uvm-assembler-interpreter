@@ -30,3 +30,9 @@
 ## Примеры использования
 
 (Будет добавлено на следующих этапах)
+
+## Тестовая задача (Этап 5)
+Программа `test_final.yaml` выполняет побитовое "НЕ" над вектором длины 7.
+Пример запуска:
+`python src/assembler.py test_final.yaml output_final.bin`
+`python src/interpreter.py output_final.bin dump_final.xml 400-406`
