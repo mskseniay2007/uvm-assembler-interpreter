@@ -1,0 +1,74 @@
+# --- Подготовка исходного массива в памяти начиная с адреса 100 ---
+# Загружаем базовый адрес 100 в регистр 2
+- cmd: load_const
+  const: 100
+  addr: 2
+
+# Записываем значение 111 по адресу 100 + 0
+- cmd: load_const
+  const: 111
+  addr: 1
+- cmd: write_mem
+  src_addr: 1
+  base_addr: 2
+  offset: 0
+
+# Записываем значение 222 по адресу 100 + 1
+- cmd: load_const
+  const: 222
+  addr: 1
+- cmd: write_mem
+  src_addr: 1
+  base_addr: 2
+  offset: 1
+
+# Записываем значение 333 по адресу 100 + 2
+- cmd: load_const
+  const: 333
+  addr: 1
+- cmd: write_mem
+  src_addr: 1
+  base_addr: 2
+  offset: 2
+
+# --- Копирование массива с 100 на 200 ---
+# Загружаем базовый адрес назначения 200 в регистр 2 (перезаписываем)
+- cmd: load_const
+  const: 200
+  addr: 2
+
+# Копируем 1-й элемент (100 -> 200)
+- cmd: load_const
+  const: 100
+  addr: 3
+- cmd: read_mem
+  src_addr: 3
+  dst_addr: 1
+- cmd: write_mem
+  src_addr: 1
+  base_addr: 2
+  offset: 0
+
+# Копируем 2-й элемент (101 -> 201)
+- cmd: load_const
+  const: 101
+  addr: 3
+- cmd: read_mem
+  src_addr: 3
+  dst_addr: 1
+- cmd: write_mem
+  src_addr: 1
+  base_addr: 2
+  offset: 1
+
+# Копируем 3-й элемент (102 -> 202)
+- cmd: load_const
+  const: 102
+  addr: 3
+- cmd: read_mem
+  src_addr: 3
+  dst_addr: 1
+- cmd: write_mem
+  src_addr: 1
+  base_addr: 2
+  offset: 2
