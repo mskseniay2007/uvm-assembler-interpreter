@@ -1,16 +1,20 @@
+# Тест 1 (А=112, В=802, С=5)
 - cmd: load_const
   const: 802
   addr: 5
 
+# Тест 2 (А=15, В=1, С=2)
 - cmd: read_mem
   src_addr: 2
   dst_addr: 1
 
+# Тест 3 (А=20, В=4, С=405, D=6)
 - cmd: write_mem
   src_addr: 6
   base_addr: 4
   offset: 405
 
+# Тест 4 (A=93, B=839, C=3, D=2)
 - cmd: bitwise_not
   base_addr: 3
   offset: 839
