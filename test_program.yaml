@@ -1,0 +1,17 @@
+- cmd: load_const
+  const: 802
+  addr: 5
+
+- cmd: read_mem
+  src_addr: 2
+  dst_addr: 1
+
+- cmd: write_mem
+  src_addr: 6
+  base_addr: 4
+  offset: 405
+
+- cmd: bitwise_not
+  base_addr: 3
+  offset: 839
+  dst_addr: 2
